@@ -1,7 +1,7 @@
 namespace ecosystem_release;
 
 import std;
-import .internal.core;
+import .internal.ecosystem_release_core;
 
 struct ReleaseCheck {
     ok:               bool = false,
@@ -21,7 +21,7 @@ fn check_manifest(clean_tree: bool, tag_ver: i64, manifest_ver: i64, digest_hash
     if !clean_tree {
         return ReleaseCheck { ok: false, rc: 1, ready_to_publish: false };
     }
-    if !core::valid_tag_match(tag_ver, manifest_ver) {
+    if !ecosystem_release_core::valid_tag_match(tag_ver, manifest_ver) {
         return ReleaseCheck { ok: false, rc: 2, ready_to_publish: false };
     }
     if digest_hash <= 0 {
